@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import AppKit
 
 struct ContentView: View {
 
@@ -43,7 +44,6 @@ struct ContentView: View {
             }
             
             VStack(spacing: 15) {
-                
                 chordRow(title: "MAJOR", quality: "")
                 chordRow(title: "MINOR", quality: "m")
                 chordRow(title: "7TH", quality: "7")
@@ -116,6 +116,11 @@ struct ContentView: View {
                 "q", "w", "e", "r", "t", "y",
                 "u", "i", "o", "p", "[", "]"
             ]
+            
+            let seventhKeys = [
+                "a", "s", "d", "f", "g", "h",
+                "j", "k", "l", ";", "'", "\\"
+            ]
 
             let chordNames = [
                 "C#", "G#", "D#", "A#", "F", "C",
@@ -123,14 +128,13 @@ struct ContentView: View {
             ]
 
             let key = press.characters.lowercased()
-            let isShift = press.modifiers.contains(.shift)
 
             let index: Int?
             let quality: String
 
-            if isShift {
+            if let seventhIndex = seventhKeys.firstIndex(of: key) {
                 quality = "7"
-                index = minorKeys.firstIndex(of: key)
+                index = seventhIndex
             } else if let majorIndex = majorKeys.firstIndex(of: key) {
                 quality = ""
                 index = majorIndex
@@ -157,6 +161,14 @@ struct ContentView: View {
         .task {
             audio.loadBundledSoundBank()
         }
+        .onAppear {
+            globalTrackpad.start()
+            NSCursor.hide()
+        }
+        .onDisappear {
+            globalTrackpad.stop()
+            NSCursor.unhide()
+        }
     }
 
     @ViewBuilder
@@ -171,9 +183,20 @@ struct ContentView: View {
             "U", "I", "O", "P", "[", "]"
         ]
 
-        let keyboardKeys = quality == ""
-            ? majorKeys
-            : minorKeys.map { quality == "7" ? "⇧" + $0 : $0 }
+        let seventhKeys = [
+            "A", "S", "D", "F", "G", "H",
+            "J", "K", "L", ";", "'", "\\"
+        ]
+
+        var keyboardKeys: [String] {
+            if quality == "" {
+                return majorKeys
+            } else if quality == "7" {
+                return seventhKeys
+            } else {
+                return minorKeys
+            }
+        }
 
         VStack(alignment: .leading, spacing: 8) {
             Text(title)
