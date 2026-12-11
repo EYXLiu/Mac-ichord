@@ -39,16 +39,6 @@
 			path = "Mac-ichord";
 			sourceTree = "<group>";
 		};
-		2E3C967A30CBADC800E9ECBD /* Mac-ichordTests */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = "Mac-ichordTests";
-			sourceTree = "<group>";
-		};
-		2E3C968430CBADC800E9ECBD /* Mac-ichordUITests */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = "Mac-ichordUITests";
-			sourceTree = "<group>";
-		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -81,8 +71,6 @@
 			isa = PBXGroup;
 			children = (
 				2E3C966C30CBADC600E9ECBD /* Mac-ichord */,
-				2E3C967A30CBADC800E9ECBD /* Mac-ichordTests */,
-				2E3C968430CBADC800E9ECBD /* Mac-ichordUITests */,
 				2E3C96D930CBBD5100E9ECBD /* Frameworks */,
 				2E3C966B30CBADC600E9ECBD /* Products */,
 			);
@@ -144,9 +132,6 @@
 			dependencies = (
 				2E3C967930CBADC800E9ECBD /* PBXTargetDependency */,
 			);
-			fileSystemSynchronizedGroups = (
-				2E3C967A30CBADC800E9ECBD /* Mac-ichordTests */,
-			);
 			name = "Mac-ichordTests";
 			packageProductDependencies = (
 			);
@@ -166,9 +151,6 @@
 			);
 			dependencies = (
 				2E3C968330CBADC800E9ECBD /* PBXTargetDependency */,
-			);
-			fileSystemSynchronizedGroups = (
-				2E3C968430CBADC800E9ECBD /* Mac-ichordUITests */,
 			);
 			name = "Mac-ichordUITests";
 			packageProductDependencies = (
