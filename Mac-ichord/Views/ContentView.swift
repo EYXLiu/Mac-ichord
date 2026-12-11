@@ -119,7 +119,7 @@ struct ContentView: View {
             
             let seventhKeys = [
                 "a", "s", "d", "f", "g", "h",
-                "j", "k", "l", ";", "'", "\\"
+                "j", "k", "l", ";", "'", "\r"
             ]
 
             let chordNames = [
@@ -185,7 +185,7 @@ struct ContentView: View {
 
         let seventhKeys = [
             "A", "S", "D", "F", "G", "H",
-            "J", "K", "L", ";", "'", "\\"
+            "J", "K", "L", ";", "'", "↵"
         ]
 
         var keyboardKeys: [String] {

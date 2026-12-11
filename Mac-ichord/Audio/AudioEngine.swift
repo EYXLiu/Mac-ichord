@@ -12,6 +12,7 @@ final class AudioEngine {
 
     private let engine = AVAudioEngine()
     private let sampler = AVAudioUnitSampler()
+    private let soundfile = "mac-ichord"
 
     init() {
         engine.attach(sampler)
@@ -41,19 +42,6 @@ final class AudioEngine {
         } catch {
             print("Sound bank failed:", error)
         }
-    }
-    
-    func loadBundledSoundBank() {
-        guard let url = Bundle.main.url(
-            forResource: "mac-ichord",
-            withExtension: "sf2"
-        ) else {
-            print("Soundfont not found")
-            return
-        }
-
-        loadSoundBank(url: url)
-        setLongRelease()
     }
 
     func playNote(_ note: UInt8) {
@@ -109,5 +97,18 @@ final class AudioEngine {
             withValue: 127,
             onChannel: 0
         )
+    }
+    
+    func loadBundledSoundBank() {
+        guard let url = Bundle.main.url(
+            forResource: soundfile,
+            withExtension: "sf2"
+        ) else {
+            print("Soundfont not found")
+            return
+        }
+
+        loadSoundBank(url: url)
+        setLongRelease()
     }
 }

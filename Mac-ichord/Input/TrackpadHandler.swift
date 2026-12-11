@@ -19,7 +19,7 @@ final class TrackpadHandler {
 
         listeningTask = Task { [manager] in
             for await touchData in manager.touchDataStream {
-                // Use the first finger currently touching the trackpad.
+                // use the first finger currently touching the trackpad
                 let touch = touchData.first {
                     $0.state == .touching || $0.state == .making
                 }
